@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sanyam Soni — cybersecurity engineer specializing in enterprise SIEM, SOAR, detection engineering, and AI-assisted security operations.">
+  <meta name="theme-color" content="#0c141e">
+  <title>Sanyam Soni | Cybersecurity Engineer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="profile.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="Sanyam Soni home"><span class="mark">SS</span><span>Sanyam Soni</span></a>
+      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#education">Education</a><a id="connect-nav" href="#connect" hidden>Connect</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="shell hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Cybersecurity Engineer · India</p>
+        <h1>Engineering secure platforms.<br><em>Building intelligent SOC workflows.</em></h1>
+        <p class="intro">I'm Sanyam Soni, a cybersecurity professional with 2+ years of experience in enterprise SIEM/SOAR delivery, detection engineering, platform resilience and AI-assisted security operations.</p>
+        <div class="actions"><a class="btn primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a><a class="btn secondary" href="#expertise">Technical expertise</a></div>
+      </div>
+      <aside class="focus" aria-label="Core professional capabilities">
+        <div class="focus-heading"><span class="status-dot"></span>Professional focus</div>
+        <div class="focus-row"><div><h2>SIEM &amp; SOAR</h2><p>Deployment, integrations, detections and production reliability.</p></div></div>
+        <div class="focus-row"><div><h2>Platform engineering</h2><p>Distributed architectures, HA/DR and offline upgrades.</p></div></div>
+        <div class="focus-row"><div><h2>AI &amp; security</h2><p>Agentic investigation, automation and natural-language analysis.</p></div></div>
+      </aside>
+    </section>
+    <section class="domain-band" aria-label="Industry experience"><div class="shell domain-inner"><p>Industry experience</p><div>Defence &amp; government <span>·</span> Critical infrastructure <span>·</span> Energy &amp; utilities <span>·</span> Financial services</div></div></section>
+    <section class="shell section" id="work">
+      <div class="section-head"><h2>Selected engineering work</h2><p>Client-anonymized summaries of professional projects. No production logs, credentials or infrastructure details are published.</p></div>
+      <article class="feature project">
+        <div>
+          <p class="project-type">AI &amp; Security Automation</p>
+          <h3>Agentic AI for incident investigation</h3>
+          <p>Built an LLM-based service that connects security event and configuration data to an analyst-friendly investigation workflow.</p>
+          <div class="tags"><span>Python</span><span>FastAPI</span><span>LLM tool calling</span><span>ClickHouse</span><span>PostgreSQL</span></div>
+          <details><summary>View project approach</summary><p>Structured read-only query tools, tenant isolation and query safeguards support natural-language event search, incident context, timeline reconstruction and threat summaries. The workflow assists analyst judgement rather than autonomously executing production changes.</p></details>
+        </div>
+        <div class="diagram" aria-label="Conceptual investigation workflow">
+          <p class="diagram-label">Conceptual workflow</p>
+          <div class="diagram-node">Security telemetry <small>Events &amp; configuration</small></div>
+          <span class="arrow" aria-hidden="true">↓</span>
+          <div class="diagram-node accent">LLM agent <small>Read-only tools · safeguards</small></div>
+          <span class="arrow" aria-hidden="true">↓</span>
+          <div class="diagram-node">Analyst review <small>Context · timeline · summary</small></div>
+        </div>
+      </article>
+      <div class="project-grid">
+        <article class="project"><p class="project-type">SIEM / SOAR</p><h3>Enterprise security platform deployment</h3><p>Supported end-to-end deployment, device and application onboarding, parser validation, dashboards, playbook troubleshooting and operational handover.</p><div class="tags"><span>FortiSIEM</span><span>FortiSOAR</span><span>Integrations</span></div><details><summary>View project approach</summary><p>Translate requirements into implementation activities, validate event visibility and workflow behavior, document decisions, and coordinate acceptance and technical handover.</p></details></article>
+        <article class="project"><p class="project-type">Platform reliability</p><h3>Multi-site HA and disaster recovery</h3><p>Implemented and supported distributed SIEM resilience, database replication, failover readiness, collector connectivity and recovery validation.</p><div class="tags"><span>HA/DR</span><span>PostgreSQL</span><span>Patroni</span><span>etcd</span></div><details><summary>View project approach</summary><p>Assess platform health, validate replication and service readiness, document dependencies, and support controlled failover and recovery planning.</p></details></article>
+        <article class="project"><p class="project-type">Infrastructure engineering</p><h3>Air-gapped platform modernization</h3><p>Executed offline upgrades and modernization activities across distributed infrastructure, with health checks, service troubleshooting and event ingestion validation.</p><div class="tags"><span>Linux</span><span>Local repositories</span><span>ClickHouse</span></div><details><summary>View project approach</summary><p>Prepare approved dependencies, coordinate maintenance windows and rollback readiness, and validate service recovery and log ingestion following the upgrade.</p></details></article>
+        <article class="project"><p class="project-type">Detection engineering</p><h3>Threat detection and SOC visibility</h3><p>Developed and refined correlation detections, translated Sigma logic, validated ransomware-related use cases and improved visibility through log analysis.</p><div class="tags"><span>Sigma</span><span>Correlation</span><span>Alert tuning</span></div><details><summary>View project approach</summary><p>Use simulated or replayed test events to verify rule behavior, review false positives and refine thresholds while keeping detection intent intact.</p></details></article>
+      </div>
+    </section>
+    <section class="section expertise" id="expertise"><div class="shell">
+      <div class="section-head"><h2>Technical expertise</h2></div>
+      <div class="skill-grid">
+        <div><h3>Security operations</h3><p>FortiSIEM, FortiSOAR, correlation, Sigma, alert triage, log normalization, use-case validation, dashboards and EPS analysis.</p></div>
+        <div><h3>Platform architecture</h3><p>Linux, Rocky Linux, HA/DR, PostgreSQL, Patroni, etcd, ClickHouse, multi-site deployments and offline upgrades.</p></div>
+        <div><h3>AI &amp; automation</h3><p>Python, FastAPI, SQL, REST APIs, regular expressions, LLMs, agent orchestration, and safe read-only tool integrations.</p></div>
+        <div><h3>Delivery &amp; integrations</h3><p>Windows/AD, Sysmon, firewalls, EDR, DLP, WAF, application logs, technical documentation, vendor coordination and handover.</p></div>
+      </div>
+    </div></section>
+    <section class="shell section" id="experience">
+      <div class="section-head"><h2>Professional experience</h2></div>
+      <div class="experience">
+        <article><div class="date">Sep 2024 – Present</div><div><h3>SOC Analyst</h3><p class="job-focus">SIEM/SOAR Implementation · Detection Engineering · AI Automation</p><p>Progressed from SOC monitoring and escalation into enterprise implementation, platform engineering, security use cases, automation and technical project delivery.</p><p>Employer: TechOwl InfoSec</p></div></article>
+        <article><div class="date">Jul – Dec 2023</div><div><h3>Android Developer</h3><p>Mobile application development at Prelax Infotech.</p></div></article>
+      </div>
+    </section>
+    <section class="shell section education" id="education">
+      <div class="section-head"><h2>Education &amp; training</h2></div>
+      <div class="edu-grid"><article><h3>B.E. Computer Engineering</h3><p>Pacific School of Engineering · GTU</p><p>2023–2026 · CGPA 8.89</p></article><article><h3>Diploma in Computer Engineering</h3><p>Shree K J Polytechnic</p><p>2020–2023 · CGPI 8.0</p></article><article><h3>FortiSIEM 7.2 Analyst</h3><p>Fortinet Training Institute</p><p>Self-paced training · Jul 2025</p></article></div>
+    </section>
+    <section class="shell section" id="connect" hidden><div class="section-head"><h2>Connect with me</h2><p>Explore my work or get in touch through my professional profiles.</p></div><div class="actions" id="profile-links"></div></section>
+  </main>
+  <footer><div class="shell footer-inner"><span>© Sanyam Soni</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
