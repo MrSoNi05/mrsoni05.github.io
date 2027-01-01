@@ -1,31 +1,35 @@
-# Sanyam Soni — Cybersecurity portfolio
+# Sanyam Soni — Cybersecurity Engineering Portfolio
 
-An original, responsive static portfolio prepared for GitHub Pages. All professional project descriptions are client-anonymized. It is a website starter, not a published site or a claim that public project repositories already exist.
+A responsive static portfolio for security operations, SIEM/SOAR delivery, platform engineering, detection work and practical automation. The site is built with browser-native HTML, CSS and JavaScript; it has no runtime dependencies, backend or third-party analytics.
 
-## Preview locally
-Extract the ZIP and double-click `index.html`, or open the folder in VS Code and run `python -m http.server 8000`, then visit `http://localhost:8000`.
+## Local preview
 
-## Personalize
-- Edit `profile.js`: enter your actual public GitHub profile URL, LinkedIn URL, and optional professional email. The Connect section appears only after a valid link is added.
-- For an optional resume link, create a separate public PDF without personal phone number or confidential information, place it beside index.html, and enter its filename in `resumeUrl`.
-- Update project descriptions as you publish new personal projects. Verify all claims, review employer/NDA requirements, and keep confidential details out of the public repository.
-- Add genuine verification URLs for certifications only after earning them. Keep course completion separate from professional certification.
+Requirements: Node.js 20 or later and npm.
 
-## Publish free on GitHub Pages
-1. Sign in at https://github.com and create a public repository called **YOUR-GITHUB-USERNAME.github.io** (replace the placeholder with your existing GitHub username).
-2. Upload the contents of this folder to the repository root (index.html, styles.css, profile.js, README.md, .nojekyll).
-3. In your repository, open Settings > Pages.
-4. Select Deploy from a branch, then main and / (root), and Save.
-5. After GitHub finishes deploying, open https://YOUR-GITHUB-USERNAME.github.io.
-6. Test it on desktop and phone, then put the link on your LinkedIn profile and in your GitHub profile bio.
+```powershell
+npm run check
+npm run build
+python -m http.server 8000 -d dist
+```
 
-Official instructions: https://docs.github.com/en/pages/quickstart
+Open `http://127.0.0.1:8000/`. The terminal accepts only its documented portfolio commands and never executes operating-system commands or arbitrary code.
 
-## Suggested personal project repositories
-Create these separately with original code and **synthetic** or approved public sample data:
-- `soc-ai-investigator`: read-only LLM analysis with mock event data and traceable outputs.
-- `sigma-detection-lab`: portable detection examples, synthetic tests and false-positive notes.
-- `siem-health-monitor`: generic log freshness, EPS and service-health checks against local sample data.
-- `soar-playbook-lab`: offline simulated phishing triage and human approval.
+## Project cards
 
-For each project, include a README with problem, architecture, setup, sample output, testing, limitations and safety considerations. Add project links to the portfolio only after each repository exists and has been reviewed for secrets. Never upload production logs, internal hostnames, network maps, licences, proprietary configuration or customer documentation.
+All 13 independent projects are described at a high level using their reviewed offline behavior. Every repository remains private, and the site exposes no source code or demo endpoint. Details label their synthetic data and boundaries. No screenshot or live demo is claimed.
+
+## GitHub Pages
+
+The repository currently publishes from `main` at `/` (repository root). Keep that working setting: the checked-in static files are the deployable site, and GitHub Pages publishes them after a reviewed merge to `main`. `npm run build` creates a mirrored `dist/` output for local and CI verification. `.github/workflows/quality.yml` runs the checks for pull requests and the redesign branch; it does not publish an unreviewed PR.
+
+## Accessibility and privacy
+
+- Semantic sections, skip link, keyboard-visible focus and accessible mobile navigation.
+- Theme preference is stored locally when browser storage is available.
+- Network canvas and reveal effects respect reduced-motion preferences.
+- No contact data is guessed. LinkedIn, email and resume remain clearly marked as not supplied.
+- No forms, analytics, cookies, app API calls or external project links are used. Google Fonts is an optional stylesheet request with system-font fallbacks.
+
+## Factual scope
+
+Experience, education, employer and training details are carried forward from the existing portfolio. The FortiSIEM 7.2 Analyst item is labeled completed training, not a professional certification. Professional client work is anonymized at a high level.
