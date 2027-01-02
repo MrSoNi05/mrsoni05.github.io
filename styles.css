@@ -394,3 +394,26 @@ html[data-theme="light"] .terminal-section { --bg-raised: #e6eff0; }
 .project-card:hover, .skill-card:hover, .education-card:hover { border-color: color-mix(in srgb, var(--cyan) 35%, var(--line)); }
 @media (hover: hover) { .skill-card:hover, .education-card:hover { transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .hero-console::after { animation: none; } }
+
+/* Classic SOC console: readable telemetry and responsive controls */
+.hero-console, .project-card, .skill-card, .terminal-window, .education-card, .contact-card { border-radius: 8px; }
+.section-intro, .hero-lede { font-size: clamp(15px, 1.35vw, 18px); line-height: 1.7; }
+.project-card > p, .project-card details p, .timeline-content p, .timeline-content li, .about-story p { font-size: 14px; line-height: 1.65; }
+.project-card h3, .skill-card h3 { font-size: 18px; }
+.project-number, .project-category, .skill-index, .section-kicker, .project-count, .private-label, .skill-tags span, .project-stack span, .architecture-line { font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.button, .filter-button, .terminal-hints button { min-height: 44px; font-size: 12px; }
+.project-search input { font-size: 16px; min-width: 0; }
+.terminal-screen { font-size: 14px; min-width: 0; }
+.terminal-welcome, .terminal-form label, .terminal-bar, .terminal-safe, .terminal-keyboard { font-size: 11px; }
+.terminal-keyboard { color: #9bb4a8; margin: 12px 0 0; }
+.terminal-form button { width: 44px; height: 44px; }
+.terminal-form input { font-size: 16px; }
+.terminal-output { max-height: 220px; }
+.contact-row strong, .education-card > p:not(.edu-type):not(.training-note), .edu-meta { font-size: 13px; }
+.training-note { position: static; margin-top: 10px; font-size: 11px; }
+.contact-row > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+.snapshot-stat small, .console-readout span { font-size: 11px; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.terminal-form:focus-within { border-top-color: #74c99c; }
+@media (max-width: 720px) { .primary-nav a { min-height: 44px; font-size: 14px; } .terminal-form { flex-wrap: wrap; } .terminal-form label { flex-basis: 100%; } .terminal-form input { flex: 1; } .project-toolbar > * { min-width: 0; } }
+@media (max-width: 390px) { .skills-grid { grid-template-columns: 1fr; } .contact-pending { font-size: 9px; } }
