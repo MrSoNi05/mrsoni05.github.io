@@ -48,7 +48,7 @@ export function filterProjects(category = "all", query = "") {
   const term = query.trim().toLowerCase();
   return projects.filter((project) => {
     const matchesCategory = category === "all" || project.category === category;
-    const haystack = `${project.title} ${project.description} ${project.stack.join(" ")}`.toLowerCase();
+    const haystack = `${project.title} ${project.categoryLabel} ${project.description} ${project.detail} ${project.stack.join(" ")}`.toLowerCase();
     return matchesCategory && (!term || haystack.includes(term));
   });
 }
@@ -106,13 +106,22 @@ function makeProjectCard(project, index) {
   return card;
 }
 
-function renderProjects(category = "all") {
+function renderProjects(category = "all", query = "") {
   const grid = document.querySelector("#project-grid");
   if (!grid) return;
-  const visible = filterProjects(category);
-  grid.replaceChildren(...visible.map(makeProjectCard));
+  const visible = filterProjects(category, query);
+  if (visible.length) {
+    grid.replaceChildren(...visible.map(makeProjectCard));
+  } else {
+    const empty = document.createElement("p");
+    empty.className = "project-empty";
+    const heading = document.createElement("strong");
+    heading.textContent = "NO MATCHING TOOLS";
+    empty.append(heading, document.createTextNode("Try another project name, technology or category."));
+    grid.replaceChildren(empty);
+  }
   const count = document.querySelector("#project-count");
-  if (count) count.textContent = `${visible.length} PROJECT${visible.length === 1 ? "" : "S"}`;
+  if (count) count.textContent = `${visible.length} / ${projects.length} PROJECT${projects.length === 1 ? "" : "S"}`;
 }
 
 function renderSkills() {
@@ -239,6 +248,8 @@ function initReveal() {
 }
 
 function initProjectFilters() {
+  const search = document.querySelector("#project-search");
+  const activeCategory = () => document.querySelector(".filter-button.is-active")?.dataset.filter || "all";
   document.querySelectorAll(".filter-button").forEach((button) => {
     button.addEventListener("click", () => {
       document.querySelectorAll(".filter-button").forEach((candidate) => {
@@ -246,9 +257,10 @@ function initProjectFilters() {
         candidate.classList.toggle("is-active", active);
         candidate.setAttribute("aria-pressed", String(active));
       });
-      renderProjects(button.dataset.filter || "all");
+      renderProjects(button.dataset.filter || "all", search?.value || "");
     });
   });
+  search?.addEventListener("input", () => renderProjects(activeCategory(), search.value));
 }
 
 function initTerminal() {
@@ -256,9 +268,8 @@ function initTerminal() {
   const input = document.querySelector("#terminal-input");
   const output = document.querySelector("#terminal-output");
   if (!form || !input || !output) return;
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const command = input.value.trim().toLowerCase();
+  const run = (value) => {
+    const command = value.trim().toLowerCase();
     if (!command) return;
     if (command === "clear") {
       output.textContent = "";
@@ -269,6 +280,13 @@ function initTerminal() {
     output.textContent = `${output.textContent}${line}`.slice(-4000);
     output.scrollTop = output.scrollHeight;
     input.value = "";
+  };
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    run(input.value);
+  });
+  document.querySelectorAll(".terminal-hints [data-command]").forEach((button) => {
+    button.addEventListener("click", () => run(button.dataset.command || ""));
   });
 }
 
@@ -311,7 +329,7 @@ function initNetwork() {
   const draw = () => {
     context.clearRect(0, 0, width, height);
     const isLight = document.documentElement.dataset.theme === "light";
-    const rgb = isLight ? "8, 127, 148" : "108, 229, 242";
+    const rgb = isLight ? "8, 123, 67" : "115, 245, 165";
     for (let i = 0; i < points.length; i += 1) {
       const point = points[i];
       if (!reduced) {
