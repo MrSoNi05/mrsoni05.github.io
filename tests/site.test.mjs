@@ -57,3 +57,10 @@ test("SEO metadata and sitemap are included", async () => {
   const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
   assert.match(sitemap, /https:\/\/mrsoni05\.github\.io\//);
 });
+
+test("combined search and category filtering remains consistent", () => {
+  assert.equal(filterProjects("detection", "JSON-RPC").length, 0);
+  assert.equal(filterProjects("all", "not-a-real-project-xyz").length, 0);
+  assert.match(html, /id="project-reset"/);
+  assert.match(html, /id="terminal-keyboard"/);
+});
