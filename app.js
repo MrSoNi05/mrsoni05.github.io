@@ -111,7 +111,7 @@ function renderProjects(category = "all", query = "") {
   if (!grid) return;
   const visible = filterProjects(category, query);
   if (visible.length) {
-    grid.replaceChildren(...visible.map(makeProjectCard));
+    grid.replaceChildren(...visible.map(project => makeProjectCard(project, projects.indexOf(project))));
   } else {
     const empty = document.createElement("p");
     empty.className = "project-empty";
@@ -261,6 +261,11 @@ function initProjectFilters() {
     });
   });
   search?.addEventListener("input", () => renderProjects(activeCategory(), search.value));
+  document.querySelector("#project-reset")?.addEventListener("click", () => {
+    if (search) search.value = "";
+    document.querySelector('.filter-button[data-filter="all"]')?.click();
+    search?.focus();
+  });
 }
 
 function initTerminal() {
@@ -268,9 +273,16 @@ function initTerminal() {
   const input = document.querySelector("#terminal-input");
   const output = document.querySelector("#terminal-output");
   if (!form || !input || !output) return;
+  const history = [];
+  let cursor = 0;
+  let draft = "";
   const run = (value) => {
     const command = value.trim().toLowerCase();
     if (!command) return;
+    if (history.at(-1) !== command) history.push(command);
+    if (history.length > 50) history.shift();
+    cursor = history.length;
+    draft = "";
     if (command === "clear") {
       output.textContent = "";
       input.value = "";
@@ -281,6 +293,21 @@ function initTerminal() {
     output.scrollTop = output.scrollHeight;
     input.value = "";
   };
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      if (!history.length) return;
+      event.preventDefault();
+      if (cursor === history.length) draft = input.value;
+      cursor = Math.max(0, Math.min(history.length, cursor + (event.key === "ArrowUp" ? -1 : 1)));
+      input.value = cursor === history.length ? draft : history[cursor];
+    } else if (event.key === "Tab" && !event.shiftKey && input.value.trim()) {
+      const matches = terminalCommands.filter(command => command.startsWith(input.value.trim().toLowerCase()));
+      if (matches.length === 1 && matches[0] !== input.value) {
+        event.preventDefault();
+        input.value = matches[0];
+      }
+    }
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     run(input.value);
