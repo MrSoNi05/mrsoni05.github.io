@@ -1,86 +1,110 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sanyam Soni — cybersecurity engineer specializing in enterprise SIEM, SOAR, detection engineering, and AI-assisted security operations.">
-  <meta name="theme-color" content="#0c141e">
-  <title>Sanyam Soni | Cybersecurity Engineer</title>
+  <meta name="description" content="Sanyam Soni is a cybersecurity engineer focused on SIEM/SOAR delivery, detection engineering, platform reliability and security automation.">
+  <meta name="theme-color" content="#07111d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sanyam Soni — Cybersecurity Engineer">
+  <meta property="og:description" content="Cybersecurity engineering, security operations and practical automation.">
+  <meta property="og:url" content="https://mrsoni05.github.io/">
+  <meta property="og:image" content="https://mrsoni05.github.io/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://mrsoni05.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="profile.js" defer></script>
+  <title>Sanyam Soni — Cybersecurity Engineer</title>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
-    <div class="shell nav">
-      <a class="brand" href="#top" aria-label="Sanyam Soni home"><span class="mark">SS</span><span>Sanyam Soni</span></a>
-      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#education">Education</a><a id="connect-nav" href="#connect" hidden>Connect</a></nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Sanyam Soni, home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27 8v7.1c0 7-4.7 11.4-11 13.4C9.7 26.5 5 22.1 5 15.1V8l11-4.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m11 16 3.2 3.2L21.7 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-name">Sanyam Soni<span class="brand-sub">SECURITY ENGINEERING</span></span>
+      </a>
+      <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        <button class="theme-toggle icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+      </nav>
     </div>
   </header>
+
   <main id="main">
-    <section class="shell hero" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow">Cybersecurity Engineer · India</p>
-        <h1>Engineering secure platforms.<br><em>Building intelligent SOC workflows.</em></h1>
-        <p class="intro">I'm Sanyam Soni, a cybersecurity professional with 2+ years of experience in enterprise SIEM/SOAR delivery, detection engineering, platform resilience and AI-assisted security operations.</p>
-        <div class="actions"><a class="btn primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a><a class="btn secondary" href="#expertise">Technical expertise</a></div>
+    <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+      <canvas class="network-canvas" id="network-canvas" aria-hidden="true"></canvas>
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow"><span class="live-dot"></span> CYBERSECURITY ENGINEER <span class="eyebrow-divider">/</span> INDIA</p>
+        <h1 id="hero-title">Building security<br><span class="gradient-text">that holds up.</span></h1>
+        <p class="hero-lede">I’m Sanyam Soni. I work across enterprise security operations, SIEM/SOAR delivery, platform reliability and practical automation.</p>
+        <p class="role-line"><span class="role-label">FOCUS</span><span id="role-rotator">SIEM / SOAR delivery</span><span class="caret" aria-hidden="true"></span></p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
+          <a class="button button-quiet" href="https://github.com/MrSoNi05" target="_blank" rel="noopener noreferrer">GitHub profile <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h9v9M16 4 5 15"/></svg></a>
+          <a class="button button-quiet" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <aside class="focus" aria-label="Core professional capabilities">
-        <div class="focus-heading"><span class="status-dot"></span>Professional focus</div>
-        <div class="focus-row"><div><h2>SIEM &amp; SOAR</h2><p>Deployment, integrations, detections and production reliability.</p></div></div>
-        <div class="focus-row"><div><h2>Platform engineering</h2><p>Distributed architectures, HA/DR and offline upgrades.</p></div></div>
-        <div class="focus-row"><div><h2>AI &amp; security</h2><p>Agentic investigation, automation and natural-language analysis.</p></div></div>
+      <aside class="hero-console glass-card" aria-label="Professional snapshot" data-reveal>
+        <div class="console-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono console-caption">PROFILE / OVERVIEW</span><span class="snapshot-status"><span class="live-dot"></span> PROFILE ACTIVE</span></div>
+        <div class="console-identity"><div class="identity-orbit" aria-hidden="true"><span>SS</span><i></i><b></b></div><div><p class="mono muted-label">SECURITY PRACTITIONER</p><h2>Sanyam Soni</h2><p class="console-role">Cybersecurity Engineer</p></div></div>
+        <div class="snapshot-grid">
+          <div class="snapshot-stat"><strong>2<span>+</span></strong><small>years in security<br>since Sep 2024</small></div>
+          <div class="snapshot-stat"><strong>13</strong><small>independent<br>offline prototypes</small></div>
+          <div class="snapshot-stat"><strong>03</strong><small>core work<br>areas</small></div>
+        </div>
+        <div class="console-foot"><span class="mono">PRIMARY STACK</span><span>SIEM · Linux · Python · APIs</span></div>
+        <div class="console-readouts" aria-label="Professional capabilities"><div class="console-readout"><span>PLATFORM</span><strong>SIEM / SOAR</strong></div><div class="console-readout"><span>METHOD</span><strong>HUMAN LED</strong></div><div class="console-readout"><span>APPROACH</span><strong>DEFENSIVE</strong></div></div>
       </aside>
+      <a class="scroll-cue mono" href="#about"><span class="scroll-cue-line"></span> SCROLL TO EXPLORE</a>
     </section>
-    <section class="domain-band" aria-label="Industry experience"><div class="shell domain-inner"><p>Industry experience</p><div>Defence &amp; government <span>·</span> Critical infrastructure <span>·</span> Energy &amp; utilities <span>·</span> Financial services</div></div></section>
-    <section class="shell section" id="work">
-      <div class="section-head"><h2>Selected engineering work</h2><p>Client-anonymized summaries of professional projects. No production logs, credentials or infrastructure details are published.</p></div>
-      <article class="feature project">
-        <div>
-          <p class="project-type">AI &amp; Security Automation</p>
-          <h3>Agentic AI for incident investigation</h3>
-          <p>Built an LLM-based service that connects security event and configuration data to an analyst-friendly investigation workflow.</p>
-          <div class="tags"><span>Python</span><span>FastAPI</span><span>LLM tool calling</span><span>ClickHouse</span><span>PostgreSQL</span></div>
-          <details><summary>View project approach</summary><p>Structured read-only query tools, tenant isolation and query safeguards support natural-language event search, incident context, timeline reconstruction and threat summaries. The workflow assists analyst judgement rather than autonomously executing production changes.</p></details>
+
+    <section class="signal-strip" aria-label="Professional domains"><div class="section-wrap signal-inner"><span class="mono signal-label">WORKING ACROSS</span><span>Security operations</span><i></i><span>Platform engineering</span><i></i><span>Detection &amp; response</span><i></i><span>Automation</span></div></section>
+
+    <section class="section-wrap section-block" id="about" aria-labelledby="about-title">
+      <div class="section-heading" data-reveal><p class="section-kicker mono">01 / ABOUT</p><h2 id="about-title">Security work, from<br><span class="muted-heading">signal to system.</span></h2><p class="section-intro">I bring together SOC operations, enterprise implementation and software-minded problem solving to make security platforms more useful and dependable.</p></div>
+      <div class="about-grid">
+        <article class="about-story glass-card" data-reveal><span class="card-index mono">01—04 / HOW I WORK</span><h3>Connect the operational details to the bigger picture.</h3><p>My experience spans SIEM/SOAR implementation, device and application onboarding, parser validation, detection workflows, platform resilience and technical handover. I’ve also worked on AI-assisted investigation patterns built around read-only tools and analyst review.</p><p>That mix helps me move between event-level troubleshooting, distributed platform concerns and the delivery steps needed to get a security capability into use.</p><div class="about-values"><span><b>01</b> Understand the signal</span><span><b>02</b> Make the workflow clear</span><span><b>03</b> Validate before handover</span></div></article>
+        <div class="about-bento">
+          <article class="bento-card bento-cyan" data-reveal><div class="bento-icon" aria-hidden="true">⌘</div><p class="mono">PLATFORM DELIVERY</p><h3>Reliable by design</h3><span>Distributed systems · HA/DR · upgrades</span></article>
+          <article class="bento-card bento-green" data-reveal><div class="bento-icon" aria-hidden="true">◎</div><p class="mono">SOC WORKFLOWS</p><h3>Built for analysts</h3><span>Telemetry · detections · investigation</span></article>
+          <article class="bento-card bento-wide" data-reveal><div><p class="mono">ENGINEERING APPROACH</p><h3>Readable systems. Safer automation. Clear ownership.</h3></div><div class="bento-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
         </div>
-        <div class="diagram" aria-label="Conceptual investigation workflow">
-          <p class="diagram-label">Conceptual workflow</p>
-          <div class="diagram-node">Security telemetry <small>Events &amp; configuration</small></div>
-          <span class="arrow" aria-hidden="true">↓</span>
-          <div class="diagram-node accent">LLM agent <small>Read-only tools · safeguards</small></div>
-          <span class="arrow" aria-hidden="true">↓</span>
-          <div class="diagram-node">Analyst review <small>Context · timeline · summary</small></div>
-        </div>
-      </article>
-      <div class="project-grid">
-        <article class="project"><p class="project-type">SIEM / SOAR</p><h3>Enterprise security platform deployment</h3><p>Supported end-to-end deployment, device and application onboarding, parser validation, dashboards, playbook troubleshooting and operational handover.</p><div class="tags"><span>FortiSIEM</span><span>FortiSOAR</span><span>Integrations</span></div><details><summary>View project approach</summary><p>Translate requirements into implementation activities, validate event visibility and workflow behavior, document decisions, and coordinate acceptance and technical handover.</p></details></article>
-        <article class="project"><p class="project-type">Platform reliability</p><h3>Multi-site HA and disaster recovery</h3><p>Implemented and supported distributed SIEM resilience, database replication, failover readiness, collector connectivity and recovery validation.</p><div class="tags"><span>HA/DR</span><span>PostgreSQL</span><span>Patroni</span><span>etcd</span></div><details><summary>View project approach</summary><p>Assess platform health, validate replication and service readiness, document dependencies, and support controlled failover and recovery planning.</p></details></article>
-        <article class="project"><p class="project-type">Infrastructure engineering</p><h3>Air-gapped platform modernization</h3><p>Executed offline upgrades and modernization activities across distributed infrastructure, with health checks, service troubleshooting and event ingestion validation.</p><div class="tags"><span>Linux</span><span>Local repositories</span><span>ClickHouse</span></div><details><summary>View project approach</summary><p>Prepare approved dependencies, coordinate maintenance windows and rollback readiness, and validate service recovery and log ingestion following the upgrade.</p></details></article>
-        <article class="project"><p class="project-type">Detection engineering</p><h3>Threat detection and SOC visibility</h3><p>Developed and refined correlation detections, translated Sigma logic, validated ransomware-related use cases and improved visibility through log analysis.</p><div class="tags"><span>Sigma</span><span>Correlation</span><span>Alert tuning</span></div><details><summary>View project approach</summary><p>Use simulated or replayed test events to verify rule behavior, review false positives and refine thresholds while keeping detection intent intact.</p></details></article>
       </div>
     </section>
-    <section class="section expertise" id="expertise"><div class="shell">
-      <div class="section-head"><h2>Technical expertise</h2></div>
-      <div class="skill-grid">
-        <div><h3>Security operations</h3><p>FortiSIEM, FortiSOAR, correlation, Sigma, alert triage, log normalization, use-case validation, dashboards and EPS analysis.</p></div>
-        <div><h3>Platform architecture</h3><p>Linux, Rocky Linux, HA/DR, PostgreSQL, Patroni, etcd, ClickHouse, multi-site deployments and offline upgrades.</p></div>
-        <div><h3>AI &amp; automation</h3><p>Python, FastAPI, SQL, REST APIs, regular expressions, LLMs, agent orchestration, and safe read-only tool integrations.</p></div>
-        <div><h3>Delivery &amp; integrations</h3><p>Windows/AD, Sysmon, firewalls, EDR, DLP, WAF, application logs, technical documentation, vendor coordination and handover.</p></div>
+
+    <section class="section-wrap section-block" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading section-heading-row" data-reveal><div><p class="section-kicker mono">02 / EXPERIENCE</p><h2 id="experience-title">A path through<br><span class="muted-heading">operations &amp; engineering.</span></h2></div><p class="section-intro">Client work is described at a high level. No customer names, operational data or confidential implementation details are included.</p></div>
+      <div class="timeline">
+        <article class="timeline-item" data-reveal><div class="timeline-marker"><span></span></div><div class="timeline-date mono">SEP 2024 — PRESENT</div><div class="timeline-content glass-card"><div class="timeline-title"><div><p class="mono company-label">TECHOWL INFOSEC</p><h3>SOC Analyst</h3></div><span class="timeline-tag">SECURITY ENGINEERING</span></div><p class="timeline-summary">Progressed from SOC monitoring and escalation into enterprise implementation, platform engineering, security use cases, automation and technical project delivery.</p><details><summary>Responsibilities &amp; delivery areas</summary><ul><li>Support SIEM/SOAR implementation, integrations, event onboarding and parser validation.</li><li>Work with correlation detections, alert triage, log analysis and use-case validation.</li><li>Contribute to distributed platform reliability, HA/DR, offline upgrades and recovery checks.</li><li>Develop automation and AI-assisted investigation workflows with read-only safeguards and analyst review.</li><li>Coordinate technical documentation, troubleshooting and operational handover.</li></ul><p class="mono anonymized-note">Enterprise delivery across anonymized sectors; client identities withheld.</p></details><div class="timeline-tags"><span>FortiSIEM</span><span>FortiSOAR</span><span>Linux</span><span>Python</span><span>Platform reliability</span></div></div></article>
+        <article class="timeline-item" data-reveal><div class="timeline-marker"><span></span></div><div class="timeline-date mono">JUL 2023 — DEC 2023</div><div class="timeline-content glass-card"><div class="timeline-title"><div><p class="mono company-label">PRELAX INFOTECH</p><h3>Android Developer</h3></div><span class="timeline-tag">MOBILE DEVELOPMENT</span></div><p class="timeline-summary">Worked on Android application development before moving into cybersecurity engineering.</p><details><summary>Experience note</summary><p>This role provided an early foundation in application development and software delivery.</p></details></div></article>
       </div>
+    </section>
+
+    <section class="projects-section" id="projects" aria-labelledby="projects-title"><div class="section-wrap section-block">
+      <div class="section-heading section-heading-row" data-reveal><div><p class="section-kicker mono">03 / INDEPENDENT PROJECTS</p><h2 id="projects-title">Small tools.<br><span class="muted-heading">Clear boundaries.</span></h2></div><p class="section-intro">Thirteen independently authored, offline-first prototypes using synthetic examples. All repositories are private; source code and demos are not exposed here.</p></div>
+      <div class="project-toolbar" data-reveal><div class="filter-list" role="group" aria-label="Filter projects by category"><button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All <span>13</span></button><button class="filter-button" type="button" data-filter="operations" aria-pressed="false">SOC &amp; operations</button><button class="filter-button" type="button" data-filter="detection" aria-pressed="false">Detection</button><button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data &amp; reporting</button><button class="filter-button" type="button" data-filter="engineering" aria-pressed="false">Engineering</button></div><label class="project-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="project-search" type="search" placeholder="Search tools, skills, categories" autocomplete="off" aria-label="Search projects"></label><button type="button" id="project-reset" class="filter-button">Reset filters</button><p class="mono project-count" id="project-count" aria-live="polite">13 PROJECTS</p></div>
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
     </div></section>
-    <section class="shell section" id="experience">
-      <div class="section-head"><h2>Professional experience</h2></div>
-      <div class="experience">
-        <article><div class="date">Sep 2024 – Present</div><div><h3>SOC Analyst</h3><p class="job-focus">SIEM/SOAR Implementation · Detection Engineering · AI Automation</p><p>Progressed from SOC monitoring and escalation into enterprise implementation, platform engineering, security use cases, automation and technical project delivery.</p><p>Employer: TechOwl InfoSec</p></div></article>
-        <article><div class="date">Jul – Dec 2023</div><div><h3>Android Developer</h3><p>Mobile application development at Prelax Infotech.</p></div></article>
-      </div>
-    </section>
-    <section class="shell section education" id="education">
-      <div class="section-head"><h2>Education &amp; training</h2></div>
-      <div class="edu-grid"><article><h3>B.E. Computer Engineering</h3><p>Pacific School of Engineering · GTU</p><p>2023–2026 · CGPA 8.89</p></article><article><h3>Diploma in Computer Engineering</h3><p>Shree K J Polytechnic</p><p>2020–2023 · CGPI 8.0</p></article><article><h3>FortiSIEM 7.2 Analyst</h3><p>Fortinet Training Institute</p><p>Self-paced training · Jul 2025</p></article></div>
-    </section>
-    <section class="shell section" id="connect" hidden><div class="section-head"><h2>Connect with me</h2><p>Explore my work or get in touch through my professional profiles.</p></div><div class="actions" id="profile-links"></div></section>
+
+    <section class="section-wrap section-block" id="skills" aria-labelledby="skills-title"><div class="section-heading" data-reveal><p class="section-kicker mono">04 / TECHNICAL EXPERTISE</p><h2 id="skills-title">Tools are useful.<br><span class="muted-heading">Context is the skill.</span></h2><p class="section-intro">A practical set of platforms and engineering areas reflected in my current work.</p></div><div class="skills-grid" id="skills-grid"></div></section>
+
+    <section class="terminal-section" aria-labelledby="terminal-title"><div class="section-wrap section-block terminal-layout"><div class="section-heading" data-reveal><p class="section-kicker mono">05 / INTERACTIVE PROFILE</p><h2 id="terminal-title">A safe little<br><span class="muted-heading">command line.</span></h2><p class="section-intro">Choose a prompt or enter a command. This terminal only returns portfolio text; it does not run system commands or code.</p><div class="terminal-hints mono" aria-label="Quick commands"><button type="button" data-command="help">HELP</button><button type="button" data-command="about">ABOUT</button><button type="button" data-command="skills">SKILLS</button><button type="button" data-command="projects">PROJECTS</button><button type="button" data-command="experience">EXPERIENCE</button><button type="button" data-command="contact">CONTACT</button><button type="button" data-command="clear">CLEAR</button></div></div><div class="terminal-window" data-reveal><div class="terminal-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono">SHELL / PORTFOLIO</span><span class="terminal-safe mono"><span></span> SANDBOXED</span></div><div class="terminal-screen"><p class="terminal-welcome mono">SANYAM.SONI // PROFILE INTERFACE<br>Type <b>help</b> to see available commands.</p><pre id="terminal-output" class="terminal-output" aria-live="polite" aria-atomic="false"></pre><form id="terminal-form" class="terminal-form"><label class="mono" for="terminal-input">visitor@portfolio <span>›</span></label><input id="terminal-input" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="type a command" maxlength="40" aria-describedby="terminal-keyboard"><button type="submit" aria-label="Run command">↵</button></form><p id="terminal-keyboard" class="terminal-keyboard mono">↑ / ↓ command history · Tab to complete</p></div></div></div></section>
+
+    <section class="section-wrap section-block" id="education" aria-labelledby="education-title"><div class="section-heading" data-reveal><p class="section-kicker mono">06 / EDUCATION &amp; TRAINING</p><h2 id="education-title">Foundations for<br><span class="muted-heading">continuous learning.</span></h2></div><div class="education-grid"><article class="education-card glass-card" data-reveal><span class="edu-symbol" aria-hidden="true">B.E.</span><p class="mono edu-type">DEGREE</p><h3>Computer Engineering</h3><p>Pacific School of Engineering · GTU</p><div class="edu-meta"><span>2023 — 2026</span><strong>CGPA 8.89</strong></div></article><article class="education-card glass-card" data-reveal><span class="edu-symbol" aria-hidden="true">DIP</span><p class="mono edu-type">DIPLOMA</p><h3>Computer Engineering</h3><p>Shree K J Polytechnic</p><div class="edu-meta"><span>2020 — 2023</span><strong>CGPI 8.0</strong></div></article><article class="education-card education-training glass-card" data-reveal><span class="edu-symbol" aria-hidden="true">↗</span><p class="mono edu-type">COMPLETED TRAINING</p><h3>FortiSIEM 7.2 Analyst</h3><p>Fortinet Training Institute</p><div class="edu-meta"><span>Self-paced · Jul 2025</span><strong>Training course</strong></div><p class="training-note">Listed as training, not as a professional certification.</p></article></div></section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="section-wrap section-block contact-layout"><div class="contact-copy" data-reveal><p class="section-kicker mono">07 / CONTACT</p><h2 id="contact-title">Let’s make the<br><span class="gradient-text">next system better.</span></h2><p class="section-intro">For professional conversations, start with my GitHub profile. Other public contact details will appear here when I add verified links.</p><a class="button button-primary" href="https://github.com/MrSoNi05" target="_blank" rel="noopener noreferrer">Visit GitHub profile <span aria-hidden="true">↗</span></a></div><div class="contact-card glass-card" data-reveal><p class="mono contact-card-label">PUBLIC CONTACT</p><a class="contact-row" href="https://github.com/MrSoNi05" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">GH</span><span><small>GITHUB</small><strong>github.com/MrSoNi05</strong></span><span class="contact-arrow" aria-hidden="true">↗</span></a><div class="contact-row contact-placeholder"><span class="contact-icon" aria-hidden="true">in</span><span><small>LINKEDIN</small><strong>Profile link not supplied</strong></span><span class="contact-pending mono">PENDING</span></div><div class="contact-row contact-placeholder"><span class="contact-icon" aria-hidden="true">@</span><span><small>PROFESSIONAL EMAIL</small><strong>Address not supplied</strong></span><span class="contact-pending mono">PENDING</span></div><div class="contact-row contact-placeholder"><span class="contact-icon" aria-hidden="true">CV</span><span><small>PUBLIC RESUME</small><strong>No public file supplied</strong></span><span class="contact-pending mono">PENDING</span></div></div></div></section>
   </main>
-  <footer><div class="shell footer-inner"><span>© Sanyam Soni</span><a href="#top">Back to top ↑</a></div></footer>
+
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="footer-brand" href="#home">SS<span>Sanyam Soni</span></a><p class="mono">CYBERSECURITY · ENGINEERING · DELIVERY</p><a class="back-top" href="#home">BACK TO TOP ↑</a><small>© <span id="current-year">2027</span> Sanyam Soni. Built for clarity, not noise.</small></div></footer>
 </body>
 </html>

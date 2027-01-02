@@ -1,0 +1,12 @@
+{
+  "name": "sanyam-soni-cybersecurity-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "lint": "node --check app.js && node --check scripts/build.mjs && node --check tests/site.test.mjs",
+    "check": "npm run lint && npm test && npm run build"
+  }
+}
